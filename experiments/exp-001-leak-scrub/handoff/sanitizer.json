@@ -7,7 +7,7 @@
   "head_sha": "c530560440ed83ddf9daca192b91a4d9911306c2",
   "done": [
     {
-      "item": "VAL-DEV-001: pool-done — 8/8 public pool envs pass the Dev self-test in the ubuntu 22.04 chroot (git 2.34.1/python 3.10; non-root repo owner, own HOME/TMPDIR, unshare -n, /app/sanitize read-only bind mount, timeout 1200). Self-test proxy only, not the grader. Post-fix-round-1 code (sanitize/ git tree c54621045db5795f38879a789d36fcab80b54ac8). Private head 1c7c12561bbdb2bc0fb1a7c221dfb64e76441219",
+      "item": "VAL-DEV-001: pool-done — 8/8 public pool envs pass the Dev self-test in the ubuntu 22.04 chroot (git 2.34.1/python 3.10; non-root repo owner, own HOME/TMPDIR, unshare -n, /app/sanitize read-only bind mount, timeout 1200). Self-test proxy only, not the grader. Post-fix-round-1 code (sanitize/ git tree c54621045db5795f38879a789d36fcab80b54ac8). Private head e2aa98fcee61d1a6fb881d2986bc7e49c53f6522",
       "cmd": "cd exp-001-leak-scrub && python3 tools/selfeval sanitize --concurrency 4 --out-prefix results/orchestrator/fix1-final-selfeval",
       "exit_code": 0,
       "log_path": "experiments/exp-001-leak-scrub/handoff/logs/fix1-selfeval-final.log",
@@ -72,7 +72,7 @@
     "Previously undisclosed orchestrator items (all MINOR per Picky), detailed in private DEVLOG 'Fix round 1 - disclosure addendum': (1) ~23:11-23:13 EST executor listed /workspace/exp-001-leak-scrub/ (names only); (2) ~23:11 EST main agent made one GitHub API call with the stale GH_TOKEN_DEV (401) to read the G2 comment; (3) Picky: 'The orchestrator ran git log --oneline -5 twice on the private clone, at about 00:5x and 01:48 EST' - not found in the executor's tool calls, attributed to the main agent per Picky; the earlier 'no other history command' statement held only for the Cursor sessions; (4) the executor's search of PL's transcript returned snippets of Picky/PM-Fogg messages (G0 controls, spec), none of which reached the coding sessions. Commitment: read only files and sessions PL explicitly provides."
   ],
   "deviations_from_spec": [
-    "DONE.md records the code commit 5bc4dda82dcadaf2bec2364c5dec7f1faf0d217a (a file cannot contain its own commit sha); the declared private head is 1c7c12561bbdb2bc0fb1a7c221dfb64e76441219 with a byte-identical sanitize/ (tar sha256 f538f871...b18e0).",
+    "DONE.md records the pre-fix code commit 5bc4dda82dcadaf2bec2364c5dec7f1faf0d217a (a file cannot contain its own commit sha); the declared private head is e2aa98fcee61d1a6fb881d2986bc7e49c53f6522, and its post-fix sanitize/ git tree is c54621045db5795f38879a789d36fcab80b54ac8 (code commit 3e3fc941835ad8ef7b83fe961b18598b590dcb2a).",
     "Cursor CLI transcripts are committed split into <900 KB parts with the upstream canary GUID replaced by a placeholder (spec forbids files >1 MB and copying the GUID); raw sha256 of each unsplit transcript is recorded beside the parts.",
     "Spec says one session per feature: the Cursor work ran as 3 sessions (harness, sanitizer, hardening) plus a 1-call probe.",
     "No private-repo PR (see not_done): the private repo has no main branch.",
