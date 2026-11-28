@@ -1,0 +1,9 @@
+{
+  "allowed_globs": [
+    "experiments/exp-001-leak-scrub/handoff/**",
+    "experiments/exp-001-leak-scrub/pointers/**"
+  ],
+  "protected_globs": [
+    "experiments/exp-001-leak-scrub/brief.md"
+  ]
+}
