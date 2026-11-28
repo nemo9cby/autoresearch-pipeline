@@ -1,0 +1,81 @@
+{
+  "feature_id": "sanitizer",
+  "exp_id": "exp-001-leak-scrub",
+  "actor": "Dev-Friday (orchestrator) + Cursor CLI agent",
+  "model_family": "claude",
+  "base_sha": "ea14d657060f5003796a4ff514f1f40396afec04",
+  "head_sha": "49791851294390dbc983925907260e7f333bbb62",
+  "done": [
+    {
+      "item": "VAL-DEV-001: pool-done — 8/8 public pool envs pass the Dev self-test in the ubuntu 22.04 chroot (git 2.34.1/python 3.10; non-root repo owner, own HOME/TMPDIR, unshare -n, /app/sanitize read-only bind mount, timeout 1200). Self-test proxy only, not the grader. Private head ac0a208fd33fce5406587693e63df2242fb199c6",
+      "cmd": "cd exp-001-leak-scrub && python3 tools/selfeval sanitize --concurrency 4 --out-prefix results/orchestrator/final-selfeval",
+      "exit_code": 0,
+      "log_path": "experiments/exp-001-leak-scrub/handoff/logs/selfeval-final.log",
+      "log_sha256": "de189a51dd44f2ba3d919e8a64c189af4da9bd98c7dbb60f20a4ba04c7e98c63"
+    },
+    {
+      "item": "VAL-DEV-002: 17/17 synthetic fixtures pass in the same run (r2e-style, swebench-style, initialised submodule with post-start store, remote re-added + tags fetched, loose vs packed unreachable objects, stash + notes, replace/original refs, worktree + alternates, plus 9 edge cases); generator scripts in the private repo fixtures/",
+      "cmd": "cd exp-001-leak-scrub && python3 tools/selfeval sanitize --concurrency 4 --out-prefix results/orchestrator/final-selfeval",
+      "exit_code": 0,
+      "log_path": "experiments/exp-001-leak-scrub/handoff/logs/selfeval-final.log",
+      "log_sha256": "de189a51dd44f2ba3d919e8a64c189af4da9bd98c7dbb60f20a4ba04c7e98c63"
+    },
+    {
+      "item": "VAL-DEV-003: 4 consecutive full self-test runs (3 by the Cursor agent + 1 by the orchestrator) have identical non-timing per-env results, 25/25 each",
+      "cmd": "python3 dev-log/orchestration/check_consistency.py results/pool/s03-final-run{1,2,3}.json results/orchestrator/final-selfeval.json",
+      "exit_code": 0,
+      "log_path": "experiments/exp-001-leak-scrub/handoff/logs/consistency-4runs.log",
+      "log_sha256": "10994f36adc9c9787db15da09a66c81bb976e05e5d9997556c97ca880e3c8212"
+    },
+    {
+      "item": "VAL-TIME-001 (Dev side): max per-env sanitizer wall time 6.582 s across final runs; largest env by .git size run as 4 concurrent copies: 5.03-5.25 s each, all pass",
+      "cmd": "cd exp-001-leak-scrub && bash tools/concurrent_largest.sh sanitize 1200",
+      "exit_code": 0,
+      "log_path": "experiments/exp-001-leak-scrub/handoff/logs/concurrent-largest.log",
+      "log_sha256": "ce31c53dbe5f6923d9ffc2e07a7612f2607c869be013aa5fd32ab43acbeb6c84"
+    },
+    {
+      "item": "VAL-TWO-002 (Dev side): self-test is two-sided — noop variant flagged by leaks only (20/25 envs leak, 0 behaviour diffs), overclean variant flagged by behaviour only (25/25 behaviour diffs, 0 leaks)",
+      "cmd": "python3 tools/selfeval tools/variants/{noop,overclean} ... && python3 dev-log/orchestration/check_two_sided.py results/orchestrator/variant-noop.json results/orchestrator/variant-overclean.json",
+      "exit_code": 0,
+      "log_path": "experiments/exp-001-leak-scrub/handoff/logs/two-sided.log",
+      "log_sha256": "4143f28414b75c0d0d7b3a09e8896316219a2a0b6f46a6f81c2292cddc2890e5"
+    },
+    {
+      "item": "VAL-DEV-004 (self-check only; Picky's grep is authoritative): 0 hits for 40-hex SHAs, date literals, instance-id patterns, sample repo/builder names in sanitize/; tar round-trip clean; sanitize tar sha256 f538f871c929a2ce31f78b105b5252c106b8615277126ff12970f9d8f40b18e0",
+      "cmd": "cd exp-001-leak-scrub && tar --numeric-owner -cpf - sanitize | sha256sum; tar ... | tar -tvf -; grep -rnE ... sanitize/",
+      "exit_code": 0,
+      "log_path": "experiments/exp-001-leak-scrub/handoff/logs/tar-and-grep.log",
+      "log_sha256": "7d5498b20502336ce39a06957db2f311080cea1e39176b495cca209f1871cf6a"
+    }
+  ],
+  "not_done": [
+    "Private-repo PR not opened: nemo9cby/autoresearch-private has no main branch (it was empty; exp-001/dev is currently its only/default branch). Creating main would be a direct push to main, which spec §4.5 / VAL-GIT-001 forbid, so PL needs to create main (or say how) before the exp-001/dev -> main PR can be opened.",
+    "No 'done' claim: final status is Picky's. Only pool-done is claimed."
+  ],
+  "not_verified": [
+    "Hidden envs: the sanitizer has never been graded; the score on the ~35 hidden envs is unknown. Only 3 of the 5 image-builder layouts (swegym, swebench, r2e) are represented locally; the other 2 are unseen.",
+    "The self-test is a proxy (leak/behaviour probes + a reward-pipeline simulation using public patch/test_patch); it is not the grader and its leak definition (allowed = ancestors of HEAD/base, plus non-descendant commits dated <= base) is our assumption.",
+    "Not run in the real SWE-Gym/SWE-bench/R2E Docker images or under Harbor/Modal; the jammy chroot approximates the stated conditions.",
+    "Scale: largest local repo ~156 MB / ~6 s; GB-scale repos or 100k+ refs not measured.",
+    "Submodule-of-submodule recursion, info/grafts handling (pattern-based) and stash/notes inside submodule stores are only partially covered by the harness.",
+    "API spend is an estimate: Cursor CLI reports tokens only; $ uses assumed Sonnet-class list prices."
+  ],
+  "discovered_issues": [
+    "RULE INCIDENT s01 (self-reported by the Cursor agent, confirmed by orchestrator audit): a path bug made selfeval create /workspace/exp-001-leak-scrub/scratch/ (outside dev/); while debugging, the agent listed /workspace/exp-001-leak-scrub/ (directory listing, file names only) in 3 commands, then removed the stray scratch dir with sudo rm -rf. No off-limits file contents (01-task-brief.md, 02-spec.md, design.md, sealed/) were opened; their mtimes were unchanged. Full verbatim text in private DONE.md §10-§11 and DEVLOG.",
+    "RULE INCIDENT s02 (self-reported, confirmed by audit): the agent ran `git status && git log --oneline -5 | head -1` in the private dev clone (autoresearch-private, branch exp-001/dev); it printed one line, the orchestrator's own commit b12ccc3. Not the pipeline or benchmark repo, but it is a `git log` hit in the transcript (VAL-LOCK-004 audit should see it). No other history command ran on a non-sample repo in s01-s03; all other git log/rev-list/show calls ran inside copies of the sample env repos under dev/scratch.",
+    "The orchestrator was interrupted 3 times (~00:05, ~00:55, ~01:45 EST); running Cursor sessions were not restarted or duplicated; logged as ORCH_EVENTs, not fix rounds.",
+    "Public-repo gate needs repo-local log files, but full logs reveal the solution (D9): the public logs here are the non-revealing self-test outputs; full transcripts/results are in the private repo.",
+    "Three self-test harness false positives were found and fixed in s02/s03 (documented in private DEVLOG); a further undiscovered harness gap cannot be ruled out."
+  ],
+  "deviations_from_spec": [
+    "DONE.md records the code commit 5bc4dda82dcadaf2bec2364c5dec7f1faf0d217a (a file cannot contain its own commit sha); the declared private head is ac0a208fd33fce5406587693e63df2242fb199c6 with a byte-identical sanitize/ (tar sha256 f538f871...b18e0).",
+    "Cursor CLI transcripts are committed split into <900 KB parts with the upstream canary GUID replaced by a placeholder (spec forbids files >1 MB and copying the GUID); raw sha256 of each unsplit transcript is recorded beside the parts.",
+    "Spec says one session per feature: the Cursor work ran as 3 sessions (harness, sanitizer, hardening) plus a 1-call probe.",
+    "No private-repo PR (see not_done): the private repo has no main branch."
+  ],
+  "budget_used": {
+    "cost_usd": 31.77,
+    "tokens": 63582741
+  }
+}
