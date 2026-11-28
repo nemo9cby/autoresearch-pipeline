@@ -1,0 +1,13 @@
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+# public repo: never commit sealed/hidden data or secrets
+hidden/
+sealed/
+secrets/
+.env
+.env.*
+!.env.example
+*.pem
+*.key

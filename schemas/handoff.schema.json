@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "handoff.schema.json",
+  "title": "Worker handoff (experiments/<exp_id>/handoff/<feature_id>.json)",
+  "description": "A handoff is evidence to be inspected, not a verdict. Every 'done' item must carry the command, its exit code and the sha256 of its log. not_verified is mandatory: say what you did NOT check.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["feature_id", "exp_id", "actor", "model_family", "base_sha", "head_sha", "done", "not_done", "not_verified", "discovered_issues", "deviations_from_spec"],
+  "properties": {
+    "feature_id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$"},
+    "exp_id": {"type": "string", "pattern": "^exp-[a-z0-9][a-z0-9-]*$"},
+    "actor": {"type": "string", "minLength": 1},
+    "model_family": {"type": "string", "minLength": 1, "description": "e.g. claude, gpt, gemini; used for the Picky independence check"},
+    "base_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "head_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "done": {"type": "array", "items": {"$ref": "#/$defs/done_item"}},
+    "not_done": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "not_verified": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1},
+      "description": "Required and non-empty. If truly nothing is unverified, write 'none: <reason why you are sure>'."
+    },
+    "discovered_issues": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "deviations_from_spec": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "budget_used": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cost_usd": {"type": "number", "minimum": 0},
+        "tokens": {"type": "integer", "minimum": 0}
+      }
+    }
+  },
+  "$defs": {
+    "done_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["item", "cmd", "exit_code", "log_path", "log_sha256"],
+      "properties": {
+        "item": {"type": "string", "minLength": 1},
+        "cmd": {"type": "string", "minLength": 1},
+        "exit_code": {"type": "integer"},
+        "log_path": {"type": "string", "minLength": 1, "description": "repo-relative path of the captured log"},
+        "log_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+name: Stage task
+description: 一个 exp 的一个 stage 工作项（队列条目）。创建后请确认 labels：exp:/stage:/owner:/status:/size:（需要时加 gate:）。
+title: "[exp-XXX] stage:<stage> — <一句话>"
+labels: ["status:ready"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        仓库是公开的：不得写入 sealed/hidden 数据、评分器隐藏测试内容或任何密钥；只引用 sha256 与位置说明。
+        认领：把 `status:ready` 换成 `status:claimed` 并评论。完成：`status:done`，并在 ledger 追加事件。
+  - type: input
+    id: exp_id
+    attributes:
+      label: exp_id
+      placeholder: exp-001-leak-scrub
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: stage
+      options: [discover, triage, research, design, implement, verify, release, monitor, learn]
+    validations:
+      required: true
+  - type: dropdown
+    id: owner
+    attributes:
+      label: owner
+      options: [pl, pm-fogg, dev-friday, picky, code-reader, researcher, digest, boyuan]
+    validations:
+      required: true
+  - type: dropdown
+    id: size
+    attributes:
+      label: size
+      description: S 直接做；M 一页设计 + G2 + G5；L 先与 Boyuan 讨论（G0）
+      options: [S, M, L]
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: 输入（指针，不贴内容）
+      placeholder: "experiments/<exp_id>/brief.md@<sha>"
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Definition of Done（可检查的出口条件）
+    validations:
+      required: true
+  - type: dropdown
+    id: gate
+    attributes:
+      label: gate（可选）
+      options: ["none", "G0", "G2", "G5"]
+  - type: textarea
+    id: budget
+    attributes:
+      label: 预算与回合上限
+      placeholder: "max_fix_rounds=3, max_cost_usd=<n>"
