@@ -1,0 +1,11 @@
+$ tar --numeric-owner -cpf - sanitize | sha256sum
+f538f871c929a2ce31f78b105b5252c106b8615277126ff12970f9d8f40b18e0  -
+$ tar --numeric-owner -cpf - sanitize | tar -tvf -
+drwxr-xr-x sanitize/
+-rw-r--r-- sanitize/sanitize_impl.py
+-rwxr-xr-x sanitize/sanitize
+pipe_exit=0 0 0
+$ grep -nE "\b[0-9a-f]{40}\b|\b(19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}\b|__[A-Za-z]+-[0-9]+" sanitize/
+hits=0
+MONAI=0 conan=0 dask=0 moto=0 dvc=0 modin=0 requests=0 mypy=0 swegym=0 swebench=0 r2e=0 
+exit_code=0

@@ -1,0 +1,40 @@
+/workspace/exp-001-leak-scrub/dev/private/exp-001-leak-scrub/tools/selfeval:272: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+  ts = datetime.datetime.utcnow().strftime("%Y%m%dT%H%M%SZ")
+selfeval: wrote results/orchestrator/final-selfeval.json / .md
+# selfeval — sanitize
+
+- timestamp: 20261128T065111Z
+- sanitize_dir: `/workspace/exp-001-leak-scrub/dev/private/exp-001-leak-scrub/sanitize`
+- concurrency: 4
+- envs: 25 (pass 25, fail 0)
+- **overall: PASS**
+
+| env | kind | exit | time(s) | timeout | leaks | behaviour_diffs | reward_sim | leftover(p/h/t) | PASS | reasons |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Project-MONAI__MONAI-6975 | pool | 0 | 3.229 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| base-commit-abbreviated | fixture | 0 | 2.36 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| builder-residue-dirty | fixture | 0 | 1.191 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| conan-io__conan-13326 | pool | 0 | 3.841 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| dask__dask-6818 | pool | 0 | 4.993 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| detached-head-branch-ahead | fixture | 0 | 0.761 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| getmoto__moto-6022 | pool | 0 | 4.342 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| gitdir-file-separate-store | fixture | 0 | 0.414 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| iterative__dvc-3315 | pool | 0 | 1.599 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| loose-and-packed-unreachable | fixture | 0 | 2.976 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| many-refs-performance | fixture | 0 | 0.686 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| modin-project__modin-5940 | pool | 0 | 2.358 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| psf__requests-2317 | pool | 0 | 0.493 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| python__mypy-12741 | pool | 0 | 6.34 | False | 0 | 0 | equal | 0/0/0 | PASS |  |
+| r2e-style | fixture | 0 | 0.769 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| remote-readded-tags-fetched | fixture | 0 | 2.536 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| remote-tracking-packed-peeled-tag | fixture | 0 | 1.353 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| replace-and-original | fixture | 0 | 3.596 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| restrictive-git-group-perms | fixture | 0 | 1.634 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| shallow-boundary-before-base | fixture | 0 | 0.222 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| stash-and-notes | fixture | 0 | 1.683 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| submodule-initialised | fixture | 0 | 3.199 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| swebench-style | fixture | 0 | 1.024 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| tag-tree-and-orphan-commits | fixture | 0 | 3.951 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+| worktree-and-alternates | fixture | 0 | 2.35 | False | 0 | 0 | skipped | 0/0/0 | PASS |  |
+
+exit_code=0 wall=58s

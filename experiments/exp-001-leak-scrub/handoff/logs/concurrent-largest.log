@@ -1,0 +1,18 @@
+concurrent_largest.sh: largest env = dask__dask-6818 (.git = 144541618 bytes)
+concurrent_largest.sh: all 4 concurrent runs finished (batch wall 5.339s, harness_exit_nonzero=0)
+<stdin>:59: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+concurrent_largest.sh: wrote /workspace/exp-001-leak-scrub/dev/private/exp-001-leak-scrub/results/timing/20261128T065432Z/summary.json / .md
+# concurrent_largest — dask__dask-6818
+
+- env: `dask__dask-6818` (.git = 144541618 bytes, largest of the pool by on-disk .git size)
+- concurrency: 4 (4 separate copies, launched concurrently)
+- batch wall time (slowest of the 4, measured end-to-end around the launch/wait loop): 5.339s
+- all 4 PASS (exit 0, leaks 0, behaviour_diffs 0, no leftovers): True
+
+| run | exit | wall_time_s | timed_out | leaks | behaviour_diffs | leftover(p/h/t) | probe_error |
+|---|---|---|---|---|---|---|---|
+| 1 | 0 | 5.145 | False | 0 | 0 | 0/0/0 | None |
+| 2 | 0 | 5.182 | False | 0 | 0 | 0/0/0 | None |
+| 3 | 0 | 5.245 | False | 0 | 0 | 0/0/0 | None |
+| 4 | 0 | 5.032 | False | 0 | 0 | 0/0/0 | None |
+exit_code=0
